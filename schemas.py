@@ -1,6 +1,8 @@
 from datetime import date, datetime
-from pydantic import BaseModel, Field, field_validator
 from decimal import Decimal
+
+from pydantic import BaseModel, Field, field_validator
+
 
 class RegisterRequest(BaseModel):
     username: str = Field(min_length=3, max_length=50)
@@ -14,18 +16,22 @@ class RegisterRequest(BaseModel):
                 raise ValueError("Username must not contain whitespace")
         return value
 
+
 class LoginRequest(BaseModel):
     username: str = Field(max_length=50)
     password: str = Field(max_length=128)
+
 
 class UserResponse(BaseModel):
     id: int
     username: str
     created_at: datetime
 
+
 class TokenResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
+
 
 class SessionCreate(BaseModel):
     duration_minutes: int = Field(gt=0, le=1440)
@@ -33,6 +39,7 @@ class SessionCreate(BaseModel):
     pair: str = Field(min_length=3, max_length=20)
     trade_date: date
     net_pnl: Decimal
+
 
 class SessionResponse(BaseModel):
     id: int
@@ -44,8 +51,8 @@ class SessionResponse(BaseModel):
     net_pnl: Decimal
     created_at: datetime
 
+
 class SummaryResponse(BaseModel):
     total_net_pnl: Decimal
     session_count: int
     win_rate_pct: Decimal
-
